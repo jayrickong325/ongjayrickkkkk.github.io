@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthy Eating Awareness</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e8fff1, #f2faf7);
+      color: #2f4f4f;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(to right, #43cea2, #185a9d);
+      padding: 20px;
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+      color: white;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      background: white;
+      color: #185a9d;
+      padding: 8px 14px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    nav a:hover {
+      background: #ffeb3b;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 30px 20px;
+      max-width: 1000px;
+      margin: auto;
+      display: none;
+    }
+
+    section.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    h2 {
+      margin-bottom: 12px;
+      color: #185a9d;
+      border-bottom: 2px solid #43cea2;
+      padding-bottom: 5px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    ul {
+      margin-left: 20px;
+      line-height: 1.8;
+    }
+
+    .quiz button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border: none;
+      background: #43cea2;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+
+    .quiz button:hover {
+      background: #185a9d;
+    }
+
+    .pledge {
+      background: linear-gradient(to right, #ff9966, #ff5e62);
+      color: white;
+      text-align: center;
+    }
+
+    .pledge button {
+      background: white;
+      color: #ff5e62;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+
+    .pledge button:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 13px;
+      color: #555;
+      background: white;
+      margin-top: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #submitComment {
+      background: #43cea2;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    #submitComment:hover {
+      background: #185a9d;
+    }
+
+    .food-image {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 15px;
+      height: 200px;
+      object-fit: cover;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .home-image {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 15px;
+      height: 300px;
+      object-fit: cover;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .diet-image {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 15px;
+      height: 250px;
+      object-fit: cover;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    .food-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    @media (max-width: 768px) {
+      .food-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      nav {
+        gap: 10px;
+      }
+      
+      nav a {
+        padding: 6px 12px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🥗 Healthy Eating Awareness</h1>
+  <p>Eat Smart, Live Strong</p>
+  <nav>
+    <a href="#" onclick="showSection('home')">Home</a>
+    <a href="#" onclick="showSection('foods')">Healthy vs Unhealthy</a>
+    <a href="#" onclick="showSection('diet')">Balanced Diet</a>
+    <a href="#" onclick="showSection('benefits')">Benefits</a>
+    <a href="#" onclick="showSection('quiz')">Quiz</a>
+    <a href="#" onclick="showSection('pledge')">Pledge</a>
+    <a href="#" onclick="showSection('feedback')">Feedback</a>
+  </nav>
+</header>
+
+<section id="home" class="active">
+  <div class="card">
+    <h2>Welcome to Healthy Eating Awareness!</h2>
+    <p>Healthy eating is about balance and making better choices every day. This website helps you learn how to eat wisely and stay fit, focused, and energetic.</p>
+    <p><strong>"Small choices today create a healthier tomorrow."</strong></p>
+    <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Healthy food variety" class="home-image">
+  </div>
+</section>
+
+<section id="foods">
+  <div class="food-grid">
+    <div class="card">
+      <h2>✅ Healthy Foods</h2>
+      <ul>
+        <li>Fruits & vegetables</li>
+        <li>Whole grains</li>
+        <li>Lean proteins</li>
+        <li>Water & natural juices</li>
+      </ul>
+      <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Healthy salad" class="food-image">
+    </div>
+    <div class="card">
+      <h2>❌ Unhealthy Foods</h2>
+      <ul>
+        <li>Fast food</li>
+        <li>Sugary drinks</li>
+        <li>Instant noodles</li>
+        <li>Too many sweets</li>
+      </ul>
+      <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Unhealthy fast food" class="food-image">
+    </div>
+  </div>
+</section>
+  
+<section id="diet">
+  <div class="card">
+    <h2>Balanced Diet Guide</h2>
+    <ul>
+      <li>½ Fruits & Vegetables</li>
+      <li>¼ Protein</li>
+      <li>¼ Carbohydrates</li>
+    </ul>
+    <p><strong>Example Meal:</strong> Brown rice + grilled chicken + vegetables</p>
+    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Balanced meal plate" class="diet-image">
+  </div>
+</section>
+
+<section id="benefits">
+  <div class="card">
+    <h2>Benefits of Healthy Eating</h2>
+    <ul>
+      <li>More energy and vitality</li>
+      <li>Better concentration and focus</li>
+      <li>Stronger immune system</li>
+      <li>Improved mood and mental health</li>
+      <li>Healthy weight maintenance</li>
+      <li>Reduced risk of chronic diseases</li>
+    </ul>
+  </div>
+</section>
+
+<section id="quiz" class="quiz">
+  <div class="card">
+    <h2>Healthy Eating Quiz</h2>
+    <p>Which drink is healthier?</p>
+    <button onclick="alert('Correct! Water is the best choice! 💧')">Water</button>
+    <button onclick="alert('Oops! Try again.')">Soda</button>
+    
+    <p style="margin-top: 20px;">Which food is a better source of protein?</p>
+    <button onclick="alert('Great choice! Grilled chicken is a lean protein.')">Grilled Chicken</button>
+    <button onclick="alert('Not the best option. Fried chicken has unhealthy fats.')">Fried Chicken</button>
+    
+    <p style="margin-top: 20px;">What's the healthiest breakfast option?</p>
+    <button onclick="alert('Excellent! Oatmeal with fruits is a nutritious choice.')">Oatmeal with Fruits</button>
+    <button onclick="alert('This has too much sugar. Try a healthier option.')">Sugar-Coated Cereal</button>
+  </div>
+</section>
+
+<section id="pledge" class="pledge card">
+  <h2>Healthy Eating Pledge</h2>
+  <p>I promise to take care of my body by choosing healthy food every day, drinking plenty of water, and being mindful of my eating habits.</p>
+  <button onclick="takePledge()">I Commit to Healthy Eating!</button>
+</section>
+
+<section id="feedback">
+  <div class="card">
+    <h2>💬 Feedback & Comments</h2>
+    <p>We would love to hear your thoughts about this website and your healthy eating journey!</p>
+
+    <input type="text" id="name" placeholder="Your name">
+
+    <textarea id="comment" rows="4" placeholder="Write your comment here..."></textarea>
+
+    <button id="submitComment">Submit</button>
+
+    <h3 style="margin-top:20px;">User Comments:</h3>
+    <div id="commentList"></div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Healthy Eating Awareness | Created for School Project
+</footer>
+
+<script>
+  function showSection(id) {
+    const sections = document.querySelectorAll('section');
+    sections.forEach(section => section.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    
+    // Scroll to top when changing sections
+    window.scrollTo(0, 0);
+  }
+  
+  function takePledge() {
+    alert('Congratulations! You have committed to healthy eating! 💚\n\nRemember: Small changes lead to big results.');
+    
+    // Add some confetti effect
+    const colors = ['#43cea2', '#185a9d', '#ff9966', '#ff5e62'];
+    for (let i = 0; i < 50; i++) {
+      setTimeout(() => {
+        const confetti = document.createElement('div');
+        confetti.style.position = 'fixed';
+        confetti.style.width = '10px';
+        confetti.style.height = '10px';
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.borderRadius = '50%';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = '-10px';
+        confetti.style.zIndex = '9999';
+        document.body.appendChild(confetti);
+        
+        // Animate confetti falling
+        confetti.animate([
+          { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+          { transform: `translateY(${window.innerHeight}px) rotate(360deg)`, opacity: 0 }
+        ], {
+          duration: 1000 + Math.random() * 2000,
+          easing: 'cubic-bezier(0.1, 0.8, 0.3, 1)'
+        }).onfinish = () => confetti.remove();
+      }, i * 50);
+    }
+  }
+
+  // Feedback functionality
+  (function(){
+    const storageKey = 'hea_comments_v1';
+    const maxComments = 200;
+
+    // escape HTML to avoid injection
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, function(m){
+        return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]);
+      });
+    }
+
+    // render comments from localStorage
+    function renderComments() {
+      const commentList = document.getElementById('commentList');
+      commentList.innerHTML = '';
+      const items = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      if (items.length === 0) {
+        commentList.innerHTML = '<p style="color:#666">No comments yet — be the first!</p>';
+        return;
+      }
+      items.forEach(item => {
+        const box = document.createElement('div');
+        box.className = 'card';
+        box.style.marginBottom = '10px';
+        const time = new Date(item.time).toLocaleString();
+        box.innerHTML = '<strong>' + escapeHtml(item.name) + '</strong> <small style="color:#666">· ' + time + '</small>' +
+                         '<p style="margin-top:6px">' + escapeHtml(item.text) + '</p>';
+        commentList.appendChild(box);
+      });
+    }
+
+    // add comment and persist
+    function addComment() {
+      const nameEl = document.getElementById('name');
+      const commentEl = document.getElementById('comment');
+      const name = nameEl.value.trim() || 'Anonymous';
+      const text = commentEl.value.trim();
+
+      if (!text) {
+        alert('Please write a comment before submitting.');
+        return;
+      }
+
+      const items = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      items.unshift({ name, text, time: Date.now() });
+      localStorage.setItem(storageKey, JSON.stringify(items.slice(0, maxComments)));
+
+      nameEl.value = '';
+      commentEl.value = '';
+      renderComments();
+    }
+
+    // wire the button
+    document.getElementById('submitComment').addEventListener('click', addComment);
+
+    // initial render
+    document.addEventListener('DOMContentLoaded', renderComments);
+    renderComments();
+  })();
+</script>
+
+</body>
+</html>
